@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ori Wang</title>
+<meta name="description" content="A record of arrivals — trips, anime, films, books and games.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" id="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#/about">
+      <span class="brand-dot"></span>
+      <span id="brand-name">Ori Wang</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main navigation"></nav>
+    <button class="lang-btn" id="lang-btn" type="button" aria-label="切换到中文">中</button>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <!-- 关于 -->
+  <section class="view" id="view-about" hidden>
+    <div class="about">
+      <div class="avatar" id="avatar"></div>
+      <div class="about-text">
+        <h1 id="about-name"></h1>
+        <p class="tagline" id="about-tagline" hidden></p>
+        <div class="note" id="about-note" hidden></div>
+        <div class="bio" id="about-bio"></div>
+        <ul class="links" id="about-links"></ul>
+      </div>
+    </div>
+    <div class="stat-row" id="about-stats"></div>
+  </section>
+
+  <!-- 列表（旅行 / 记录 共用） -->
+  <section class="view" id="view-list" hidden>
+    <div class="list-head">
+      <h1 id="list-title"></h1>
+      <p class="list-sub" id="list-sub"></p>
+    </div>
+
+    <div class="typebar" id="typebar"></div>
+
+    <div class="toolbar">
+      <div class="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="search" autocomplete="off">
+      </div>
+      <label class="sort">
+        <span class="sr-only" id="sort-label">Sort by</span>
+        <select id="sort"></select>
+      </label>
+    </div>
+    <div class="tagbar" id="tagbar"></div>
+
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="empty" hidden></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span id="foot-name"></span>
+    <span class="dot">·</span>
+    <span id="foot-host"></span>
+  </div>
+</footer>
+
+<script src="data/entries.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

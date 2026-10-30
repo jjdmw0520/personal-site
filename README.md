@@ -1,0 +1,137 @@
+# 个人小站
+
+纯静态网站，没有框架、没有构建步骤，直接扔到 GitHub Pages 就能跑。
+
+```
+index.html          页面骨架
+assets/style.css    样式（浅色 / 深色双主题）
+assets/app.js       渲染 + 搜索 + 筛选 + 路由
+data/entries.js     ★ 所有内容都在这里
+.nojekyll           让 GitHub Pages 原样发布文件
+```
+
+右上角有两个开关：**中 / EN** 切换整站语言，**◐** 切换深浅色，两个选择都会记在浏览器里。
+
+三个页面（hash 路由，可以单独分享链接）：
+
+| 地址 | 内容 |
+|---|---|
+| `#/about` | 主页，英文自我介绍 |
+| `#/travel` | 旅行 |
+| `#/media` | 动漫 / 电影 / 书 / 游戏，页内可按类型切换 |
+| `#/media/game` | 直接打开「游戏」这一类 |
+
+## 一、发布到 GitHub Pages
+
+1. 在 GitHub 上新建一个仓库。
+   - 想要 `https://jjdmw0520.github.io` → 仓库名就叫 `jjdmw0520.github.io`
+   - 想要 `https://jjdmw0520.github.io/site` → 仓库名随便取（比如 `site`）
+2. 在本文件夹里执行（仓库名按上一步选的填）：
+
+   ```bash
+   git init
+   git add .
+   git commit -m "init personal site"
+   git branch -M main
+   git remote add origin https://github.com/jjdmw0520/仓库名.git
+   git push -u origin main
+   ```
+
+3. 打开仓库 **Settings → Pages**，Source 选 **Deploy from a branch**，
+   分支 `main`、目录 `/ (root)`，保存。
+4. 等一两分钟，页面地址会显示在同一个设置页里。
+
+以后更新：改 `data/entries.js` → `git add . && git commit -m "add entries" && git push`。
+
+## 二、加一条记录
+
+打开 `data/entries.js`。
+
+**动漫 / 电影 / 书 / 游戏** —— 加进 `media` 数组，用 `type` 区分：
+
+```js
+{
+  type: "game",              // anime | movie | book | game
+  title: "标题",
+  original: "原名",           // 没有写 ""
+  year: 2024,                // 发布年份
+  creator: "作者 / 导演 / 制作公司 / 开发商",
+  date: "2026-09-18",        // 你看完 / 读完 / 玩完的日期
+  duration: "通关 30 小时",    // 时长，随便写："12 集"、"169 分钟"、"读了两周"
+  tags: ["独立", "解谜"],      // 标签会自动变成页面上的筛选按钮
+  note: "一两句话的评论。",
+  cover: "",                 // 封面图地址，留空显示首字方块
+  link: ""                   // 豆瓣 / Bangumi / Steam 链接，留空则标题不可点
+}
+```
+
+**旅行** —— 加进 `travel` 数组：
+
+```js
+{
+  place: "京都",
+  region: "日本",             // 国家 / 地区
+  date: "2026-04-03",        // 出发日
+  dateEnd: "2026-04-09",     // 返程日，填了会自动算天数；当天来回留空 ""
+  tags: ["赏樱"],
+  note: "一两句话。",
+  cover: "",                 // 照片地址
+  link: ""                   // 游记 / 相册
+}
+```
+
+每个 `{ ... }` 之间记得有逗号。改完直接双击 `index.html` 就能在浏览器里看效果。
+
+### 封面图
+
+图片放 `assets/covers/`，`cover` 写相对路径（例如 `assets/covers/jaadugar.jpg`）。
+卡片里按 5:7 竖版裁切，宽度存到 400–600px 就够了，一张控制在 200KB 以内，
+页面才不会越加越慢。留空则显示标题首字的方块。
+
+macOS 自带的命令可以直接缩图：
+
+```bash
+sips -s format jpeg -s formatOptions 85 -Z 600 原图.png --out assets/covers/名字.jpg
+```
+
+用的是官方宣传图的话，版权行建议像 `data/entries.js` 里那样用注释记一句出处。
+
+## 三、语言
+
+界面文字（导航、按钮、日期、"看完于 / Watched on"、统计行等）由 `assets/app.js`
+顶部的 `STR` 表提供，中英各一份，想改措辞在那里改。
+
+**内容里的任何文字字段都可以写成双语**，跟着开关切换：
+
+```js
+title: { zh: "穹庐下的魔女", en: "Jaadugar: A Witch in Mongolia" },
+note:  { zh: "中文短评……",   en: "English note…" },
+tags:  [{ zh: "历史", en: "Historical" }, "TV"]
+```
+
+适用于 `title` / `original` / `creator` / `duration` / `note` / `place` / `region`
+和每一个 tag，主页的 `note` / `tagline` / `bio` 也一样。写成普通字符串
+（比如 `name`、`nickname`、上面的 `"TV"`）则两种语言下都显示同一个值 ——
+只想写一种语言完全可以，不会报错，只是切到另一边还是这句。
+
+搜索会同时匹配两种语言；标签筛选按中文（或你写的那个字符串）作为内部 key，
+切语言时筛选不会丢。
+
+默认语言：第一次访问按浏览器语言判断（中文环境进中文，其他进英文），
+之后用访客自己点的那个。
+
+## 四、主页
+
+`data/entries.js` 顶部的 `profile`：名字、一句话签名 `tagline`、头像 `avatar`
+（留空就用名字首字母）、几段自我介绍 `bio`、外链 `links`。这一页是英文的。
+
+主页上的数字方块（Trips / Anime / Movies / Books / Games）会根据数据自动统计，
+点一下就跳到对应列表，不用手动维护。
+
+## 五、本地预览
+
+```bash
+python3 -m http.server 4173
+```
+
+打开 http://localhost:4173 。
