@@ -29,6 +29,7 @@
       mSortRecent: '最近完成', mSortOldest: '最早完成', mSortTitle: '标题 A→Z',
       all: '全部',
       empty: '没有符合条件的条目。',
+      nothingYet: '还没有记录。',
       host: '由 GitHub Pages 托管',
       statTrips: '旅行', statPlaces: '个地方', statThisYear: '今年',
       months: null
@@ -52,6 +53,7 @@
       mSortRecent: 'Most recent', mSortOldest: 'Oldest first', mSortTitle: 'By title',
       all: 'All',
       empty: 'Nothing matches these filters.',
+      nothingYet: 'Nothing here yet.',
       host: 'Hosted on GitHub Pages',
       statTrips: 'Trips', statPlaces: 'places', statThisYear: 'this year',
       months: ['January', 'February', 'March', 'April', 'May', 'June',
@@ -467,6 +469,7 @@
     var list = visible();
     $('cards').innerHTML = list.map(page.card).join('');
     $('empty').hidden = list.length > 0;
+    $('empty').textContent = page.items().length ? t('empty') : t('nothingYet');
 
     var year = String(new Date().getFullYear());
     var scope = page.items().filter(function (i) { return !state.type || i.type === state.type; });

@@ -21,27 +21,38 @@ data/entries.js     ★ 所有内容都在这里
 | `#/media` | 动漫 / 电影 / 书 / 游戏，页内可按类型切换 |
 | `#/media/game` | 直接打开「游戏」这一类 |
 
-## 一、发布到 GitHub Pages
+## 一、同步与上线
 
-1. 在 GitHub 上新建一个仓库。
-   - 想要 `https://jjdmw0520.github.io` → 仓库名就叫 `jjdmw0520.github.io`
-   - 想要 `https://jjdmw0520.github.io/site` → 仓库名随便取（比如 `site`）
-2. 在本文件夹里执行（仓库名按上一步选的填）：
+代码在私有仓库 **jjdmw0520/personal-site**，目前只用来在几台电脑之间同步，网站还没上线。
 
-   ```bash
-   git init
-   git add .
-   git commit -m "init personal site"
-   git branch -M main
-   git remote add origin https://github.com/jjdmw0520/仓库名.git
-   git push -u origin main
-   ```
+### 在另一台电脑上第一次拿到代码
 
-3. 打开仓库 **Settings → Pages**，Source 选 **Deploy from a branch**，
-   分支 `main`、目录 `/ (root)`，保存。
-4. 等一两分钟，页面地址会显示在同一个设置页里。
+```bash
+gh repo clone jjdmw0520/personal-site
+```
 
-以后更新：改 `data/entries.js` → `git add . && git commit -m "add entries" && git push`。
+（没装 `gh` 的话：`git clone https://github.com/jjdmw0520/personal-site.git`，按提示登录 GitHub。）
+
+### 日常改动
+
+```bash
+git pull                      # 开始改之前，先拉下别的电脑上的改动
+# …… 编辑 data/entries.js、加封面图 ……
+git add -A
+git commit -m "add: 精灵守护者"
+git push                      # 改完推上去
+```
+
+换到另一台电脑时同样先 `git pull`。两边都改了同一处又没先 pull，git 会提示冲突，按提示合并即可。
+
+### 以后想上线
+
+GitHub Pages 在免费账号下只支持公开仓库，所以上线分两步：
+
+1. 仓库改成公开：`gh repo edit jjdmw0520/personal-site --visibility public --accept-visibility-change-consequences`
+2. 打开 Pages：仓库 **Settings → Pages**，Source 选 **Deploy from a branch**，分支 `main`、目录 `/ (root)`
+
+一两分钟后网站会出现在 `https://jjdmw0520.github.io/personal-site/`。
 
 ## 二、加一条记录
 

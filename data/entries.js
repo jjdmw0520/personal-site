@@ -45,26 +45,17 @@ window.SITE_DATA = {
 
   /* ---------- 旅行 ---------- */
   travel: [
-    {
-      place: "示例：京都",
-      region: "日本",              // 国家 / 地区
-      date: "2026-04-03",          // 出发日
-      dateEnd: "2026-04-09",       // 返程日（填了会自动算天数）；当天来回留空 ""
-      tags: ["赏樱", "一个人"],
-      note: "写一两句当时的印象：天气、吃到什么、最喜欢哪一段。",
-      cover: "",                   // 照片地址，留空显示地名首字
-      link: ""                     // 游记 / 相册链接
-    },
-    {
-      place: "示例：青岛",
-      region: "山东",
-      date: "2026-08-15",
-      dateEnd: "",
-      tags: ["海边", "周末"],
-      note: "",
-      cover: "",
-      link: ""
-    }
+    // 照这个格式加一条（把每行开头的 // 去掉即可）：
+    // {
+    //   place:   { zh: "京都", en: "Kyoto" },
+    //   region:  { zh: "日本", en: "Japan" },   // 国家 / 地区
+    //   date:    "2026-04-03",                // 出发日
+    //   dateEnd: "2026-04-09",                // 返程日，填了会自动算天数；当天来回留空 ""
+    //   tags:    [{ zh: "赏樱", en: "Cherry blossoms" }],
+    //   note:    { zh: "一两句话。", en: "A line or two." },
+    //   cover:   "assets/covers/kyoto.jpg",   // 照片，留空则显示地名首字
+    //   link:    ""                           // 游记 / 相册链接
+    // },
   ],
 
   /* ---------- 动漫 / 电影 / 书 / 游戏 ---------- */
@@ -220,31 +211,5 @@ window.SITE_DATA = {
       cover: "assets/covers/owning-manhattan.jpg",   // 官方海报 ©Netflix
       link: "https://www.netflix.com/title/81591298"
     },
-    {
-      type: "book",
-      title: "示例：一本书",
-      original: "",
-      year: 1998,
-      creator: "某作者",
-      date: "2026-03-18",
-      duration: "读了两周",
-      tags: ["小说"],
-      note: "通勤路上断断续续读完的。",
-      cover: "",
-      link: ""
-    },
-    {
-      type: "game",
-      title: "示例：一款游戏",
-      original: "",
-      year: 2022,
-      creator: "某工作室",
-      date: "2026-07-21",
-      duration: "通关 30 小时",
-      tags: ["独立", "解谜"],
-      note: "结局收得很住。",
-      cover: "",
-      link: ""
-    }
   ]
 };
