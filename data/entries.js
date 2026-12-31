@@ -28,7 +28,7 @@ window.SITE_DATA = {
   /* ---------- 主页 ---------- */
   profile: {
     name: "Ori Wang",
-    nickname: "橘橘大魔王",
+    nickname: "君君大魔王",
     siteTitle: "Ori Wang",           // 左上角站名 + 浏览器标签
     tagline: "",                     // 一句话签名，暂时留空
                                      // 想双语就写 { en: "...", zh: "..." }

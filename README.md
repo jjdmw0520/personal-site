@@ -1,4 +1,16 @@
-# 个人小站
+# 君君大魔王的小站
+
+欢迎大家来我的小站！欢迎来看，也欢迎讨论。
+
+👉 **https://jjdmw0520.github.io/personal-site/**
+
+这里记录我看过、读过、玩过的东西，还有去过的地方。目前主要更新了电影，其他的还没有来得及写，之后有空会慢慢更新。
+
+想聊聊某部电影，可以在 [Issues](https://github.com/jjdmw0520/personal-site/issues) 里留言。短评里的剧透用彩色条遮住了，点一下才会显示。
+
+---
+
+下面是这个网站的使用说明。
 
 纯静态网站，没有框架、没有构建步骤，直接扔到 GitHub Pages 就能跑。
 
@@ -23,7 +35,8 @@ data/entries.js     ★ 所有内容都在这里
 
 ## 一、同步与上线
 
-代码在私有仓库 **jjdmw0520/personal-site**，目前只用来在几台电脑之间同步，网站还没上线。
+代码在公开仓库 **jjdmw0520/personal-site**，网站由 GitHub Pages 托管。
+推送到 `main` 之后，过一两分钟网站就会自动更新。
 
 ### 在另一台电脑上第一次拿到代码
 
@@ -45,14 +58,9 @@ git push                      # 改完推上去
 
 换到另一台电脑时同样先 `git pull`。两边都改了同一处又没先 pull，git 会提示冲突，按提示合并即可。
 
-### 以后想上线
+### 注意
 
-GitHub Pages 在免费账号下只支持公开仓库，所以上线分两步：
-
-1. 仓库改成公开：`gh repo edit jjdmw0520/personal-site --visibility public --accept-visibility-change-consequences`
-2. 打开 Pages：仓库 **Settings → Pages**，Source 选 **Deploy from a branch**，分支 `main`、目录 `/ (root)`
-
-一两分钟后网站会出现在 `https://jjdmw0520.github.io/personal-site/`。
+仓库是公开的，推送上去的内容和历史记录所有人都能看到，不想公开的东西不要写进来（包括代码注释）。
 
 ## 二、加一条记录
 
