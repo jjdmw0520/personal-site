@@ -2,11 +2,11 @@
 
 欢迎大家来我的小站！欢迎来看，也欢迎讨论。
 
-👉 **https://jjdmw0520.github.io/personal-site/**
+👉 **https://jjdmw0520.github.io/**
 
 这里记录我看过、读过、玩过的东西，还有去过的地方。目前主要更新了电影，其他的还没有来得及写，之后有空会慢慢更新。
 
-想聊聊某部电影，可以在 [Issues](https://github.com/jjdmw0520/personal-site/issues) 里留言。短评里的剧透用彩色条遮住了，点一下才会显示。
+想聊聊某部电影，可以在 [Issues](https://github.com/jjdmw0520/jjdmw0520.github.io/issues) 里留言。短评里的剧透用彩色条遮住了，点一下才会显示。
 
 ---
 
@@ -35,16 +35,16 @@ data/entries.js     ★ 所有内容都在这里
 
 ## 一、同步与上线
 
-代码在公开仓库 **jjdmw0520/personal-site**，网站由 GitHub Pages 托管。
+代码在公开仓库 **jjdmw0520/jjdmw0520.github.io**，网站由 GitHub Pages 托管。
 推送到 `main` 之后，过一两分钟网站就会自动更新。
 
 ### 在另一台电脑上第一次拿到代码
 
 ```bash
-gh repo clone jjdmw0520/personal-site
+gh repo clone jjdmw0520/jjdmw0520.github.io
 ```
 
-（没装 `gh` 的话：`git clone https://github.com/jjdmw0520/personal-site.git`，按提示登录 GitHub。）
+（没装 `gh` 的话：`git clone https://github.com/jjdmw0520/jjdmw0520.github.io.git`，按提示登录 GitHub。）
 
 ### 日常改动
 
