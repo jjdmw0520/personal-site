@@ -209,6 +209,33 @@ main { padding: 44px 16px 72px; }
 .card-title a:hover { color: var(--accent); }
 .card-meta { color: var(--muted); font-size: 13px; margin: 2px 0 8px; }
 .card-note { margin: 8px 0 0; font-size: 14.5px; color: color-mix(in srgb, var(--text) 85%, var(--bg)); }
+
+/* 剧透彩条：平时只见颜色，悬停 / 点开后变成淡底、显示文字。六种颜色轮着来 */
+.spoiler {
+  --s1: #f7a1bb; --s2: #fbc4a4;
+  color: transparent; cursor: pointer;
+  background-image: linear-gradient(100deg, var(--s1), var(--s2));
+  border-radius: 7px; padding: 2px 6px; margin: 0 1px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.spoiler-1 { --s1: #8ec5f4; --s2: #a9e0e6; }
+.spoiler-2 { --s1: #fbc676; --s2: #f8e08e; }
+.spoiler-3 { --s1: #b7a3ef; --s2: #e3b1ea; }
+.spoiler-4 { --s1: #86d4ad; --s2: #c3e6a0; }
+.spoiler-5 { --s1: #f59c86; --s2: #f9b8c8; }
+.spoiler[aria-expanded="true"] {
+  color: var(--text);
+  background-image: linear-gradient(100deg,
+    color-mix(in srgb, var(--s1) 24%, transparent), color-mix(in srgb, var(--s2) 24%, transparent));
+}
+.spoiler:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) {
+  .spoiler:hover {
+    color: var(--text);
+    background-image: linear-gradient(100deg,
+      color-mix(in srgb, var(--s1) 24%, transparent), color-mix(in srgb, var(--s2) 24%, transparent));
+  }
+}
 .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .chip {
   font-size: 12px; color: var(--muted); background: var(--bg-soft);

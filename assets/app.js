@@ -27,6 +27,7 @@
       searchMedia: '搜索标题、作者、标签、短评…',
       sortRecent: '最近去的', sortOldest: '最早去的', sortName: '地名 A→Z',
       mSortRecent: '最近完成', mSortOldest: '最早完成', mSortTitle: '标题 A→Z',
+      spoiler: '剧透，点击显示',
       all: '全部',
       empty: '没有符合条件的条目。',
       nothingYet: '还没有记录。',
@@ -51,6 +52,7 @@
       searchMedia: 'Search titles, creators, tags, notes…',
       sortRecent: 'Most recent', sortOldest: 'Oldest first', sortName: 'By name',
       mSortRecent: 'Most recent', mSortOldest: 'Oldest first', mSortTitle: 'By title',
+      spoiler: 'Spoiler, click to reveal',
       all: 'All',
       empty: 'Nothing matches these filters.',
       nothingYet: 'Nothing here yet.',
@@ -71,7 +73,8 @@
       creator: { zh: '导演', en: 'Director' }, verb: { zh: '看完于', en: 'Watched on' } },
     { key: 'tv',    zh: '剧集', en: 'TV',     unit: '部',
       creator: { zh: '出品', en: 'Network' },  verb: { zh: '看完于', en: 'Watched on' } },
-    { key: 'book',  zh: '书',   en: 'Books',  unit: '本',
+    { key: 'book',  zh: '书和漫画', en: 'Books & Comics', unit: '本',
+      badge: { zh: '书', en: 'Books' },   /* 卡片上的小标签；漫画见 FORMATS */
       creator: { zh: '作者', en: 'Author' },   verb: { zh: '读完于', en: 'Read on' } },
     { key: 'game',  zh: '游戏', en: 'Games',  unit: '款',
       creator: { zh: '开发', en: 'Developer' },verb: { zh: '玩完于', en: 'Played on' } }
@@ -83,6 +86,27 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+
+  /* 短评里用 ||…|| 包住的是剧透：平时是彩条，悬停、点击或用键盘才显示 */
+  var SPOILER = /\|\|([\s\S]+?)\|\|/g;
+  var SPOILER_COLORS = 6;   /* 对应 style.css 的 .spoiler-0 … .spoiler-5 */
+  var spoilerCount = 0;
+  function noteHtml(note) {
+    var text = pick(note);
+    if (!text) return '';
+    return '<p class="card-note">' + esc(text).replace(SPOILER, function (_, x) {
+      return '<span class="spoiler spoiler-' + (spoilerCount++ % SPOILER_COLORS) + '" role="button" tabindex="0" aria-expanded="false" aria-label="' +
+        esc(t('spoiler')) + '">' + x + '</span>';
+    }) + '</p>';
+  }
+  function noteWords(note) { return both(note).replace(SPOILER, '$1'); }
+
+  function toggleSpoiler(el) {
+    var open = el.getAttribute('aria-expanded') !== 'true';
+    el.setAttribute('aria-expanded', String(open));
+    if (open) el.removeAttribute('aria-label');
+    else el.setAttribute('aria-label', t('spoiler'));
   }
 
   function arr(v) { return Array.isArray(v) ? v : []; }
@@ -121,6 +145,12 @@
   }
   function typeName(ty) { return lang === 'en' ? ty.en : ty.zh; }
 
+  /* 同一类里的细分：条目写 format: "comic"，卡片标签就显示「漫画」 */
+  var FORMATS = { comic: { zh: '漫画', en: 'Comics' } };
+  function badgeName(item, ty) {
+    return pick(FORMATS[item.format] || ty.badge) || typeName(ty);
+  }
+
   /* ---------- 两个列表页 ---------- */
   var PAGES = {
     travel: {
@@ -135,7 +165,7 @@
       items: function () { return arr(DATA.travel); },
       titleOf: function (i) { return pick(i.place) || pick(i.title) || ''; },
       words: function (i) {
-        return [both(i.place), both(i.title), both(i.region), both(i.note), both(i.tags)];
+        return [both(i.place), both(i.title), both(i.region), noteWords(i.note), both(i.tags)];
       },
       card: travelCard,
       count: function (n, m, showing) {
@@ -160,7 +190,7 @@
       titleOf: function (i) { return pick(i.title); },
       words: function (i) {
         return [both(i.title), both(i.original), both(i.creator),
-                both(i.note), both(i.duration), both(i.tags)];
+                noteWords(i.note), both(i.duration), both(i.tags)];
       },
       card: mediaCard,
       count: function (n, m, showing, typeKey) {
@@ -217,7 +247,24 @@
     return m ? { y: m[1], mo: Number(m[2]), d: m[3] ? Number(m[3]) : null } : null;
   }
 
+  /* 只记得是年初 / 年中 / 年末的日期：2025-early、2025-mid、2025-late */
+  var FUZZY = {
+    early: { zh: '年初', en: 'early', key: '-00' },     // 排在 1 月前面
+    mid:   { zh: '年中', en: 'mid',   key: '-06-99' },  // 排在 6 月和 7 月之间
+    late:  { zh: '年末', en: 'late',  key: '-13' }      // 排在 12 月后面
+  };
+  function fuzzy(d) {
+    var m = /^(\d{4})-(early|mid|late)$/.exec(String(d || ''));
+    return m ? { y: m[1], w: FUZZY[m[2]] } : null;
+  }
+
+  /* 只记得年份的日期：2016 */
+  function yearOnly(d) { return /^\d{4}$/.test(String(d || '')); }
+
   function formatDate(d) {
+    if (yearOnly(d)) return lang === 'en' ? String(d) : d + ' 年';
+    var f = fuzzy(d);
+    if (f) return lang === 'en' ? f.w.en + (f.w === FUZZY.mid ? '-' : ' ') + f.y : f.y + ' ' + f.w.zh;
     var p = parts(d);
     if (!p) return esc(d || '');
     if (lang === 'en') {
@@ -225,6 +272,12 @@
       return p.d ? mo + ' ' + p.d + ', ' + p.y : mo + ' ' + p.y;
     }
     return p.y + ' 年 ' + p.mo + ' 月' + (p.d ? ' ' + p.d + ' 日' : '');
+  }
+
+  /* 只写到年、年初 / 年中 / 年末或月份的日期，英文用 in 不用 on：Watched in September 2019 */
+  function dateVerb(ty, d) {
+    var p = parts(d), v = pick(ty.verb);
+    return yearOnly(d) || fuzzy(d) || (p && !p.d) ? v.replace(/ on$/, ' in') : v;
   }
 
   function formatRange(from, to) {
@@ -294,12 +347,12 @@
       '<div class="card-body">' +
         titleHtml(title, pick(item.link)) +
         '<p class="card-meta"><span class="badge badge-' + esc(ty.key) + '">' +
-          esc(typeName(ty)) + '</span>' + (meta.length ? meta.join(' · ') : '') + '</p>' +
+          esc(badgeName(item, ty)) + '</span>' + (meta.length ? meta.join(' · ') : '') + '</p>' +
         '<div class="row">' + metaBits([
-          item.date ? pick(ty.verb) + ' ' + formatDate(item.date) : '',
+          item.date ? dateVerb(ty, item.date) + ' ' + formatDate(item.date) : '',
           pick(item.duration) ? esc(pick(item.duration)) : ''
         ]) + '</div>' +
-        (pick(item.note) ? '<p class="card-note">' + esc(pick(item.note)) + '</p>' : '') +
+        noteHtml(item.note) +
         tagsHtml(item.tags) +
       '</div></article>';
   }
@@ -315,7 +368,7 @@
           item.date ? formatRange(item.date, item.dateEnd) : '',
           tripDays(item.date, item.dateEnd)
         ]) + '</div>' +
-        (pick(item.note) ? '<p class="card-note">' + esc(pick(item.note)) + '</p>' : '') +
+        noteHtml(item.note) +
         tagsHtml(item.tags) +
       '</div></article>';
   }
@@ -410,6 +463,12 @@
   /* ---------- 列表 ---------- */
   var state = { page: null, q: '', sort: 'date-desc', tag: '', type: '' };
 
+  /* 排序用：年初在 1 月之前，年中在 6 月和 7 月之间，年末在 12 月之后；只有年份的比年初还靠前（页面默认新的在上，所以显示在年初下面） */
+  function dateKey(i) {
+    var f = fuzzy(i.date);
+    return f ? f.y + f.w.key : String(i.date || '');
+  }
+
   function visible() {
     var page = PAGES[state.page];
     var q = state.q.toLowerCase();
@@ -420,10 +479,10 @@
       return page.words(i).join(' ').toLowerCase().indexOf(q) !== -1;
     }).sort(function (a, b) {
       switch (state.sort) {
-        case 'date-asc':  return String(a.date || '').localeCompare(String(b.date || ''));
+        case 'date-asc':  return !a.date - !b.date || dateKey(a).localeCompare(dateKey(b));  // 没写日期的排最后
         case 'title-asc': return page.titleOf(a).localeCompare(page.titleOf(b),
                                  lang === 'en' ? 'en' : 'zh-Hans-CN');
-        default:          return String(b.date || '').localeCompare(String(a.date || ''));
+        default:          return dateKey(b).localeCompare(dateKey(a));
       }
     });
   }
@@ -467,6 +526,7 @@
   function renderCards() {
     var page = PAGES[state.page];
     var list = visible();
+    spoilerCount = 0;
     $('cards').innerHTML = list.map(page.card).join('');
     $('empty').hidden = list.length > 0;
     $('empty').textContent = page.items().length ? t('empty') : t('nothingYet');
@@ -530,6 +590,17 @@
       state.tag = state.tag === tag ? '' : tag;
       renderTagbar();
       renderCards();
+    });
+    $('cards').addEventListener('click', function (e) {
+      var s = e.target.closest('.spoiler');
+      if (s) toggleSpoiler(s);
+    });
+    $('cards').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var s = e.target.closest('.spoiler');
+      if (!s) return;
+      e.preventDefault();
+      toggleSpoiler(s);
     });
   }
 
